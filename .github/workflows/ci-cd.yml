@@ -54,3 +54,8 @@ jobs:
           oc apply -f k8s/
           oc set image deployment/ms-chao ms-chao="docker.io/${DOCKERHUB_USERNAME}/ms-chao:${GITHUB_SHA}"
           oc rollout status deployment/ms-chao --timeout=180s
+
+      - name: Instalar OpenShift CLI
+        uses: redhat-actions/openshift-tools-installer@v3
+        with:
+          oc: "4.22.25"
