@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-chao
+  labels:
+    app.kubernetes.io/name: ms-chao
+    app.kubernetes.io/part-of: proyecto-final
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ms-chao
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ms-chao
+        app.kubernetes.io/part-of: proyecto-final
+    spec:
+      containers:
+        - name: ms-chao
+          image: docker.io/sammael140/ms-chao:initial
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
